@@ -1,0 +1,129 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div class="filters-container">
+
+    <!-- LEFT ARROW -->
+    <button class="scroll-btn left-btn" id="scrollLeft">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <!-- FILTERS -->
+    <div class="filters mb-3" id="filtersBar">
+
+        <div class="filter" data-category="Trending">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p>
+        </div>
+
+        <div class="filter" data-category="Rooms">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p>Rooms</p>
+        </div>
+
+        <div class="filter" data-category="Iconic Cities">
+            <div><i class="fa-solid fa-mountain-city"></i></div>
+            <p>Iconic cities</p>
+        </div>
+
+        <div class="filter" data-category="Mountains">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p>
+        </div>
+
+        <div class="filter" data-category="Castles">
+            <div><i class="fa-brands fa-fort-awesome"></i></div>
+            <p>Castles</p>
+        </div>
+
+        <div class="filter" data-category="Amazing Pools">
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Amazing Pools</p>
+        </div>
+
+        <div class="filter" data-category="Camping">
+            <div><i class="fa-solid fa-campground"></i></div>
+            <p>Camping</p>
+        </div>
+
+        <div class="filter" data-category="Farms">
+            <div><i class="fa-solid fa-seedling"></i></div>
+            <p>Farms</p>
+        </div>
+
+        <div class="filter" data-category="Arctic">
+            <div><i class="fa-regular fa-snowflake"></i></div>
+            <p>Arctic</p>
+        </div>
+
+        <div class="filter" data-category="Boats">
+            <div><i class="fa-solid fa-ship"></i></div>
+            <p>Boats</p>
+        </div>
+
+    </div>
+
+    <!-- RIGHT ARROW -->
+    <button class="scroll-btn right-btn" id="scrollRight">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+            <label class="form-check-label" for="switchCheckDefault">
+                Display total after taxes
+            </label>
+        </div>
+    </div>
+</div>
+
+<% if(listings.length> 0){ %>
+    <h5 class="mb-3">
+        Found <%= listings.length %> listings
+    </h5>
+<% } %>
+
+<% if(listings.length===0){ %>
+    <div class="text-center mt-5">
+        <h3>No listings found</h3>
+    </div>
+<% } %>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
+    <% for(let listing of listings) { %>
+
+        <a href="/listings/<%= listing._id %>" class="listing-links">
+            <div class="card h-100 listing-card">
+                <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_images"
+                     style="height: 20rem">
+                <div class="card-img-overlay"></div>
+                <div class="card-body">
+                    <p class="card-text">
+                    <b><%= listing.title %></b> <br>
+                    &#8377; <%= listing.price.toLocaleString("en-IN") %> / night
+                        <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
+                    </p>
+                </div>
+            </div>
+        </a>
+    <% } %>
+</div>
+
+<% if(typeof totalPages != "undefined") { %> 
+
+<nav aria-label="...">
+  <ul class="pagination pagination-sm justify-content-center">
+
+    <% for(let i=1; i<=totalPages; i++) { %> 
+
+    <li class="page-item <%= current === i ? 'active' : '' %>">
+      <a class="page-link" href="/listings?page=<%= i %>"><%= i %></a>
+    </li>
+
+    <% } %>
+  </ul>
+</nav>
+<% } %>
+
+<script src="/js/filter.js"></script>
+<script src="/js/taxtoggle.js"></script>
