@@ -1,4 +1,4 @@
-# Wanderlust 
+# Wanderlust
 
 A full-stack Airbnb-inspired travel accommodation platform built with Node.js, Express.js, MongoDB, and EJS.
 
