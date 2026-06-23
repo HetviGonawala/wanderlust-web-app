@@ -41,6 +41,4 @@ module.exports.logout = (req, res, next) => {
         req.flash("success","You are Logout");
         res.redirect("/listings");
     })
-    
-    
 }

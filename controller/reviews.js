@@ -10,7 +10,6 @@ module.exports.createReview = async (req, res) => {
     console.log(req.user);
     listing.reviews.push(newReview);
     
-    
     await newReview.save();
     await listing.save();
     req.flash("success", "New Review is created");

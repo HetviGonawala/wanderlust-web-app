@@ -23,7 +23,7 @@ var popup = L.popup();
 function onMapClick(e) {
     popup
         .setLatLng([lat, lon])
-        .setContent(`<h4>${name}</h4><p>Exact Location provided after Booking</p>`)
+        .setContent(`<h4>${name}</h4><p>Exact Location provided</p>`)
         .openOn(map);
 }
 

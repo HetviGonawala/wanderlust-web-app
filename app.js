@@ -101,7 +101,6 @@ app.get("/terms",(req, res) => {
     res.render("terms.ejs");
 })
 
-
 //Default error handler
 
 app.use((req, res, next) => {
@@ -118,5 +117,5 @@ app.use((err, req, res, next) => {
 })
 
 app.listen(8080, () => {
-    console.log("app is listening on port 8080");
+    console.log("server is listening on port 8080");
 })

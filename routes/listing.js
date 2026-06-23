@@ -28,7 +28,6 @@ router.get('/search', wrapAsync(listingController.renderSearchListing));
 
 router.get('/filters',wrapAsync(listingController.renderFilterListing));
 
-
 //Show Route, Update Route and Delete Route
 
 router.route("/:id")
@@ -36,7 +35,6 @@ router.route("/:id")
     .put( isloggedIn, isOwner, upload.single('listing[image]'), validateListing,
         wrapAsync(listingController.updateListing))
     .delete( isloggedIn,isOwner, wrapAsync(listingController.destroyListing))
-
 
 
 //Edit Route

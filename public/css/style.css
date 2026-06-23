@@ -3,7 +3,6 @@ body{
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-
 }
 
 .container {
@@ -45,6 +44,10 @@ body{
 .card-text {
     font-weight: 400 !important;
     color: black;
+}
+
+.card-title{
+    font-weight: 600;
 }
 
 .listing-links{
@@ -260,6 +263,8 @@ body{
     }
 }
 
+/* reviews */
+
 .review-card{
     padding: 1.25rem;
 }
@@ -275,4 +280,8 @@ body{
 .list{
     line-height: 2;
     font-size: 1.25rem;
+}
+
+.edit-btn{
+    width: 5rem;
 }

@@ -33,7 +33,7 @@ module.exports.createListing = async (req, res) => {
     newListing.image= { url, filename};
     newListing.geometry = { type: "Point", coordinates: [coords.lon, coords.lat] };
     await newListing.save();
-    console.log(newListing);
+
     req.flash("success", "New Listing is created");
     res.redirect("/listings");
 } 
@@ -69,7 +69,7 @@ module.exports.renderEditForm = async (req, res) => {
 
 module.exports.updateListing = async (req, res) => {
     let { id } = req.params;
-    let listing = await Listing.findByIdAndUpdate(id, {...req.body.listing});  //The spread operator ... copies all fields into a new object.
+    let listing = await Listing.findByIdAndUpdate(id, {...req.body.listing}, { new: true });  //The spread operator ... copies all fields into a new object.
     
     //for edit image
     if( typeof req.file !== "undefined") {
@@ -80,23 +80,29 @@ module.exports.updateListing = async (req, res) => {
         await listing.save();
     }
     
-    
-    let location = req.body.listing.location;
+    if (req.body.listing.location !== listing.location) {
+        let location = req.body.listing.location;
 
-    const coordinates = await getCoordinates(location);
-    if(!coordinates) return res.send({ error: "Location not found" });   
-
-    listing.geometry = { type: "Point", coordinates: [coordinates.lon, coordinates.lat] };
-    await listing.save();
+        const coordinates = await getCoordinates(location);
+        
+        if (!coordinates) {
+        req.flash("error", "Location not found");
+        return res.redirect(`/listings/${id}/edit`);
+        }
+        
+        listing.geometry = { type: "Point", coordinates: [coordinates.lon, coordinates.lat] };
+        listing.location = location;
+        await listing.save();
    
-    req.flash("success", "Listing is updated");
-    res.redirect(`/listings/${id}`);  //show route
+        req.flash("success", "Listing is updated");
+        res.redirect(`/listings/${id}`);  //show route
+    }
 }
 
 module.exports.destroyListing = async (req, res) => {
     let { id } = req.params;
     let deletedListing = await Listing.findByIdAndDelete(id);
-    console.log(deletedListing);
+    
     req.flash("success", "Listing is deleted");
     res.redirect("/listings");
 }
