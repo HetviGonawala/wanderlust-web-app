@@ -82,14 +82,14 @@ Live Website: https://wanderlust-web-app-usd6.onrender.com
 ![Create Listing](assets/screenshots/createlisting.png)
 
 ### Edit Listing (Image Preview)
-![Edit Listing](assets/screenshots/editlisting.png)
+![Edit Listing](assets/screenshots/editListing.png)
 
 ## Installation
 
-git clone https://github.com/HetviGonawala/wanderlust-web-app.git 
-cd wanderlust 
-npm install 
-npm start
+*git clone https://github.com/HetviGonawala/wanderlust-web-app.git 
+*cd wanderlust 
+*npm install 
+*npm start
 
 ## Author
 
