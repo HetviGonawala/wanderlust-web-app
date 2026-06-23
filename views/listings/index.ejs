@@ -77,13 +77,13 @@
     </div>
 </div>
 
-<% if(listings.length> 0){ %>
+<% if( isSearchOrFilter && listings.length > 0){ %>
     <h5 class="mb-3">
         Found <%= listings.length %> listings
     </h5>
 <% } %>
 
-<% if(listings.length===0){ %>
+<% if( isSearchOrFilter && listings.length===0){ %>
     <div class="text-center mt-5">
         <h3>No listings found</h3>
     </div>

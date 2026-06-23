@@ -12,7 +12,8 @@ module.exports.index = async (req, res) => {
     res.render("listings/index.ejs", { 
         listings,
         current: page,
-        totalPages
+        totalPages,
+        isSearchOrFilter : false
     });
 }
 
@@ -142,12 +143,12 @@ module.exports.renderSearchListing = async (req,res) =>{
             }
         ]
     });
-    res.render("listings/index.ejs", { listings });
+    res.render("listings/index.ejs", { listings, isSearchOrFilter: true });
 }
 
 module.exports.renderFilterListing = async (req,res) =>{
     let { category } = req.query;
 
     const listings = await Listing.find({ category })
-    res.render("listings/index.ejs", { listings });
+    res.render("listings/index.ejs", { listings, isSearchOrFilter: true });
 }

@@ -84,6 +84,7 @@ app.use((req, res, next) => {
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     res.locals.currUser = req.user;
+    res.locals.query = req.query.query || "";
     next();
 })
 
@@ -100,6 +101,10 @@ app.get("/privacy", (req, res) => {
 app.get("/terms",(req, res) => {
     res.render("terms.ejs");
 })
+
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 //Default error handler
 
