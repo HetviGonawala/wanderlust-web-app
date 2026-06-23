@@ -1,25 +1,35 @@
 # Wanderlust 
 
-Wanderlust is a full-stack Airbnb-inspired travel accommodation platform where users can explore destinations, search destinations, filter listings by category, 
-create and manage listings, upload images, share reviews with ratings and discover locations through interactive maps.
+A full-stack Airbnb-inspired travel accommodation platform built with Node.js, Express.js, MongoDB, and EJS.
+
+Users can explore destinations, search listings, filter stays by category, create and manage listings, upload images, share reviews with ratings, and discover locations through interactive maps.
 
 ## Live Demo
 
-Live Website: https://wanderlust-web-app-usd6.onrender.com
+[Visit Wanderlust](https://wanderlust-web-app-usd6.onrender.com)
 
 ## Features
 
-* User Authentication (Sign Up, Login, Logout)
-* Create, Edit and Delete Listings
-* Image Uploads using Cloudinary
-* Search Functionality
-* Category-Based Filters
-* Reviews and Ratings System
-* Authorization: Only listing owners can edit/delete listings
-* Authorization: Only review authors can delete their own reviews
-* Interactive Maps using Leaflet
-* Responsive and User-Friendly Interface
-* Flash Messages and Form Validation
+### Authentication & Authorization
+- User Authentication (Sign Up, Login, Logout)
+- Only listing owners can edit/delete listings
+- Only review authors can delete their own reviews
+
+### Listings Management
+- Create, Edit and Delete Listings
+- Image Uploads using Cloudinary
+
+### Discovery & Search
+- Search Functionality
+- Category-Based Filters
+- Interactive Maps using Leaflet
+
+### Reviews
+- Reviews and Ratings System
+
+### User Experience
+- Responsive and User-Friendly Interface
+- Flash Messages and Form Validation
 
 ## Tech Stack
 
@@ -63,7 +73,7 @@ Live Website: https://wanderlust-web-app-usd6.onrender.com
 ### Search Results
 ![Search Results](assets/screenshots/search.png)
 
-### Filters Result
+### Category-Based Filters
 ![Filters Result](assets/screenshots/filters.png)
 
 ### Listing Details Page
@@ -86,15 +96,17 @@ Live Website: https://wanderlust-web-app-usd6.onrender.com
 
 ## Installation
 
-*git clone https://github.com/HetviGonawala/wanderlust-web-app.git 
-*cd wanderlust 
-*npm install 
-*npm start
+```bash
+git clone https://github.com/HetviGonawala/wanderlust-web-app.git
+cd wanderlust-web-app
+npm install
+npm start
+```
 
 ## Author
 
 Hetvi Gonawala
 
-GitHub: https://github.com/HetviGonawala
+**GitHub:** https://github.com/HetviGonawala
 
-LinkedIn: https://www.linkedin.com/in/hetvi-gonawala-aa400b411/
+**LinkedIn:** https://www.linkedin.com/in/hetvi-gonawala-aa400b411/
