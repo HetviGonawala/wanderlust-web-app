@@ -70,6 +70,8 @@ module.exports.renderEditForm = async (req, res) => {
 
 module.exports.updateListing = async (req, res) => {
     let { id } = req.params;
+    let oldListing = await Listing.findById(id);
+
     let listing = await Listing.findByIdAndUpdate(id, {...req.body.listing}, { new: true });  //The spread operator ... copies all fields into a new object.
     
     //for edit image
@@ -81,7 +83,7 @@ module.exports.updateListing = async (req, res) => {
         await listing.save();
     }
     
-    if (req.body.listing.location !== listing.location) {
+    if ( oldListing.location !== req.body.listing.location) {
         let location = req.body.listing.location;
 
         const coordinates = await getCoordinates(location);
@@ -91,13 +93,17 @@ module.exports.updateListing = async (req, res) => {
         return res.redirect(`/listings/${id}/edit`);
         }
         
-        listing.geometry = { type: "Point", coordinates: [coordinates.lon, coordinates.lat] };
+        listing.geometry = {
+            type: "Point", 
+            coordinates: [coordinates.lon, coordinates.lat] 
+        };
         listing.location = location;
-        await listing.save();
-   
-        req.flash("success", "Listing is updated");
-        res.redirect(`/listings/${id}`);  //show route
     }
+
+    await listing.save();
+
+    req.flash("success", "Listing is updated");
+    res.redirect(`/listings/${id}`);  //show route
 }
 
 module.exports.destroyListing = async (req, res) => {
@@ -143,7 +149,11 @@ module.exports.renderSearchListing = async (req,res) =>{
             }
         ]
     });
-    res.render("listings/index.ejs", { listings, isSearchOrFilter: true });
+    res.render("listings/index.ejs", { 
+        listings, 
+        
+        isSearchOrFilter: true,
+    });
 }
 
 module.exports.renderFilterListing = async (req,res) =>{
