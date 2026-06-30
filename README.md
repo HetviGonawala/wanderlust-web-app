@@ -103,10 +103,28 @@ npm install
 npm start
 ```
 
+## Environment Variables
+
+Create a `.env` file in the project root and add:
+
+```env
+ATLASDB_URL=your_mongodb_connection_string
+
+SECRET=your_session_secret
+
+CLOUD_NAME=your_cloudinary_cloud_name
+CLOUD_API_KEY=your_cloudinary_api_key
+CLOUD_API_SECRET=your_cloudinary_api_secret
+```
+
 ## Author
 
-Hetvi Gonawala
+**Hetvi Gonawala**
 
-**GitHub:** https://github.com/HetviGonawala
+GitHub: [HetviGonawala](https://github.com/HetviGonawala)
 
-**LinkedIn:** https://www.linkedin.com/in/hetvi-gonawala-aa400b411/
+LinkedIn: [Hetvi Gonawala](https://www.linkedin.com/in/hetvi-gonawala-aa400b411/)
+
+## License
+
+This project is developed for educational and portfolio purposes.
